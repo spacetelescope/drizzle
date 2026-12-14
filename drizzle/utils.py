@@ -22,6 +22,7 @@ compute the required quantities yourself:
 The core resampling code does not depend on this module.
 
 """
+
 import math
 import warnings
 
@@ -32,7 +33,7 @@ __all__ = [
     "FrameMismatchWarning",
     "calc_pixmap",
     "decode_context",
-    "estimate_pixel_scale_ratio"
+    "estimate_pixel_scale_ratio",
 ]
 
 _DEG2RAD = math.pi / 180.0
@@ -71,8 +72,7 @@ def _axes_compatible(wcs_from, wcs_to):
         units_to = tuple(map(str, wcs_to.world_axis_units))
     except AttributeError as err:
         raise FrameMismatchError(
-            "unable to verify that 'wcs_from' and 'wcs_to' have the same "
-            "world axis order and units"
+            "unable to verify that 'wcs_from' and 'wcs_to' have the same world axis order and units"
         ) from err
 
     return types_from == types_to and units_from == units_to
@@ -314,21 +314,17 @@ def calc_pixmap(wcs_from, wcs_to, shape=None, disable_bbox="to", frame_check="wa
 
     """
     if frame_check not in _FRAME_CHECK_MODES:
-        raise ValueError(
-            f"'frame_check' must be one of {_FRAME_CHECK_MODES}; "
-            f"got {frame_check!r}"
-        )
+        raise ValueError(f"'frame_check' must be one of {_FRAME_CHECK_MODES}; got {frame_check!r}")
 
     # Frame check is done *before* bounding boxes are modified so that an
     # exception cannot leave the WCS objects in an altered state.
     convert = False
-    strict = (frame_check == "strict")
+    strict = frame_check == "strict"
     if frame_check != "ignore":
         try:
             convert = _compare_frames(wcs_from, wcs_to, strict)
             if convert and not (
-                hasattr(wcs_from, "pixel_to_world")
-                and hasattr(wcs_to, "world_to_pixel")
+                hasattr(wcs_from, "pixel_to_world") and hasattr(wcs_to, "world_to_pixel")
             ):
                 raise FrameMismatchError(
                     "celestial frames (or world axis order/units) of "

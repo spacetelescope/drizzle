@@ -61,6 +61,7 @@ def get_extensions():
     # when adding new modules here, make sure to add them to the `test_command` entry there
     return [Extension(str("drizzle.cdrizzle"), sources, **cfg)]
 
+
 SETUPTOOLS_OPTIONS = {}
 if not FREE_THREADED_PYTHON:
     SETUPTOOLS_OPTIONS["bdist_wheel"] = {"py_limited_api": "cp311"}
