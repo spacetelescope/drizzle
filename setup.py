@@ -48,6 +48,7 @@ def get_extensions():
         cfg["libraries"].append("m")
         cfg["extra_compile_args"] = [
             "-O3",
+            "-ffp-contract=off",
             "-DNDEBUG",
             "-Wall",
             "-Wextra",
@@ -60,6 +61,7 @@ def get_extensions():
     # importing these extension modules is tested in `.github/workflows/build.yml`;
     # when adding new modules here, make sure to add them to the `test_command` entry there
     return [Extension(str("drizzle.cdrizzle"), sources, **cfg)]
+
 
 SETUPTOOLS_OPTIONS = {}
 if not FREE_THREADED_PYTHON:
