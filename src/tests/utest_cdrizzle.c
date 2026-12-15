@@ -1219,16 +1219,17 @@ FCT_BGN_FN(utest_cdrizzle)
 
         FCT_TEST_BGN(utest_boxer_near_tangent_sliver)
         {
+            /* Box overlap test with tiny overlap */
             double x[4] = {
-                -0.5426070213142663, 0.42688159729098807,
-                 0.6720179234339644, -0.29747069517129
-            };
+                -0.5426070213142663, 0.42688159729098807, 0.6720179234339644, -0.29747069517129};
             double y[4] = {
-                0.7451363261429762, 0.4999999999999999,
-                1.4694886186052543, 1.7146249447482305
-            };
+                0.7451363261429762, 0.4999999999999999, 1.4694886186052543, 1.7146249447482305};
+            /* overlap subject to compilation/architecture differences such as
+             * fused multiply and add operations (enabled for -O3/2 on arm64)
+             */
             double area = boxer(0.0, 0.0, x, y);
-            /* The real intersection is O(1e-32), not a binary64 epsilon. */
+
+            /* The real intersection is O(1e-32) */
             fct_chk(fabs(area) < 1e-28);
         }
         FCT_TEST_END();
