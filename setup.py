@@ -48,6 +48,7 @@ def get_extensions():
         cfg["libraries"].append("m")
         cfg["extra_compile_args"] = [
             "-O3",
+            "-ffp-contract=off",
             "-DNDEBUG",
             "-Wall",
             "-Wextra",
