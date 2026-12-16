@@ -2,6 +2,12 @@
    :width: 83%
    :target: https://stsci.edu
 
+.. The Sphinx user guide (docs/drizzle/user.rst) includes this file starting
+   after the marker below, so that its ``main-user-doc`` label lands on the
+   title. Keep the marker directly above the title and the logo above it.
+
+.. begin-user-guide
+
 drizzle Documentation
 =====================
 
