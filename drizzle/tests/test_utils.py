@@ -19,9 +19,7 @@ from drizzle.utils import (
 )
 
 
-pytestmark = pytest.mark.filterwarnings(
-    "error::drizzle.utils.FrameMismatchWarning"
-)
+pytestmark = pytest.mark.filterwarnings("error::drizzle.utils.FrameMismatchWarning")
 
 
 class _DuckWCS:
@@ -52,8 +50,9 @@ class _FrameDuckWCS(_DuckWCS):
         self.world_axis_units = ("deg", "deg")
 
 
-def _celestial_wcs(ctype, crval, cdelt=(-1.0e-4, 1.0e-4), shape=(50, 60),
-                   radesys="ICRS", equinox=None):
+def _celestial_wcs(
+    ctype, crval, cdelt=(-1.0e-4, 1.0e-4), shape=(50, 60), radesys="ICRS", equinox=None
+):
     w = WCS(naxis=2)
     w.wcs.ctype = list(ctype)
     w.wcs.crval = list(crval)
@@ -250,9 +249,7 @@ def test_fits_frame_ignore_skips_conversion():
 def test_fits_swapped_axes_converts():
     ra, dec = 150.0, 2.0
     w_normal = _celestial_wcs(("RA---TAN", "DEC--TAN"), (ra, dec))
-    w_swapped = _celestial_wcs(
-        ("DEC--TAN", "RA---TAN"), (dec, ra), cdelt=(1.0e-4, -1.0e-4)
-    )
+    w_swapped = _celestial_wcs(("DEC--TAN", "RA---TAN"), (dec, ra), cdelt=(1.0e-4, -1.0e-4))
     pixmap = calc_pixmap(w_normal, w_swapped, frame_check="strict")
     assert_almost_equal(pixmap, _reference_pixmap(w_normal, w_swapped), decimal=6)
 
@@ -341,9 +338,7 @@ def test_fits_frame_attributes_differ():
     c1975 = SkyCoord(ra, dec, unit="deg", frame=FK5(equinox="J2000"))
     c1975 = c1975.transform_to(FK5(equinox="J1975"))
 
-    w_j2000 = _celestial_wcs(
-        ("RA---TAN", "DEC--TAN"), (ra, dec), radesys="FK5", equinox=2000.0
-    )
+    w_j2000 = _celestial_wcs(("RA---TAN", "DEC--TAN"), (ra, dec), radesys="FK5", equinox=2000.0)
     # offset slightly so the mapping is not a trivial identity:
     w_j1975 = _celestial_wcs(
         ("RA---TAN", "DEC--TAN"),
@@ -389,9 +384,7 @@ def test_same_frame_wcs_combinations(from_type, to_type):
     y, x = np.indices(shape, dtype=float)
     expected = np.dstack(pixel_to_pixel(w_from, w_to, x, y))
 
-    actual = calc_pixmap(
-        w_from, w_to, shape=shape, disable_bbox="none", frame_check="strict"
-    )
+    actual = calc_pixmap(w_from, w_to, shape=shape, disable_bbox="none", frame_check="strict")
 
     assert np.isfinite(actual[2:, 2:]).all()
     np.testing.assert_allclose(actual, expected, rtol=0, atol=1e-5, equal_nan=True)

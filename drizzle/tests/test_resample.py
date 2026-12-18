@@ -23,7 +23,7 @@ xfail_not_flux_conserving = [
 TEST_DIR = os.path.abspath(os.path.dirname(__file__))
 DATA_DIR = os.path.join(TEST_DIR, "data")
 
-FILL_DQ = 1<<31  # bit 31 set: needs the full uint32 range
+FILL_DQ = 1 << 31  # bit 31 set: needs the full uint32 range
 
 
 def bound_image(image):
@@ -2208,9 +2208,7 @@ def test_drizzle_ipscale_same_as_scale(kernel, pscale_ratio, use_var):
     assert np.all(driz1.out_ctx == driz2.out_ctx), "Context images are not identical."
 
 
-@pytest.mark.parametrize(
-    "fillval_dq", [None, FILL_DQ, np.uint32(FILL_DQ), np.int64(7), 0]
-)
+@pytest.mark.parametrize("fillval_dq", [None, FILL_DQ, np.uint32(FILL_DQ), np.int64(7), 0])
 @pytest.mark.parametrize("in_dq", [4, None])
 def test_drizzle_fillval_dq(fillval_dq, in_dq):
     in_shape = (8, 8)
@@ -2299,7 +2297,7 @@ def test_drizzle_fillval_dq_replaced_by_later_input():
 
 @pytest.mark.parametrize(
     "filldq",
-    [-1, 1<<32, 1<<64, 1.5, "1"],
+    [-1, 1 << 32, 1 << 64, 1.5, "1"],
 )
 def test_tdriz_invalid_fillval(filldq):
     in_shape = (7, 9)
@@ -2309,25 +2307,25 @@ def test_tdriz_invalid_fillval(filldq):
 
     with pytest.raises(ValueError, match="Argument 'filldq' must be"):
         cdrizzle.tdriz(
-            input = in_img,
-            weights = in_img,
-            pixmap = pixmap,
-            dq = np.zeros(in_shape, dtype=np.uint32),
-            output = np.zeros(out_shape, dtype=np.float32),
-            counts = np.zeros(out_shape, dtype=np.float32),
-            context = None,
-            outdq = np.zeros(out_shape, dtype=np.uint32),
-            filldq = filldq,
+            input=in_img,
+            weights=in_img,
+            pixmap=pixmap,
+            dq=np.zeros(in_shape, dtype=np.uint32),
+            output=np.zeros(out_shape, dtype=np.float32),
+            counts=np.zeros(out_shape, dtype=np.float32),
+            context=None,
+            outdq=np.zeros(out_shape, dtype=np.uint32),
+            filldq=filldq,
         )
 
     with pytest.raises(ValueError, match="Argument 'fillval_dq' must be"):
         resample.Drizzle(
             kernel="square",
             fillval_dq=filldq,
-            out_img = np.zeros(out_shape, dtype=np.float32),
-            out_wht = np.zeros(out_shape, dtype=np.float32),
-            out_ctx = None,
-            out_dq = np.zeros(out_shape, dtype=np.uint32),
+            out_img=np.zeros(out_shape, dtype=np.float32),
+            out_wht=np.zeros(out_shape, dtype=np.float32),
+            out_ctx=None,
+            out_dq=np.zeros(out_shape, dtype=np.uint32),
         )
 
 
@@ -2347,13 +2345,13 @@ def test_tdriz_shape_mismatch(shape_mismatch):
 
     with pytest.raises(ValueError, match=f"{shape_mismatch} DQ dimensions"):
         cdrizzle.tdriz(
-            input = in_img,
-            weights = in_img,
-            pixmap = pixmap,
-            dq = in_dq,
-            output = np.zeros(out_shape, dtype=np.float32),
-            counts = counts,
-            context = None,
-            outdq = out_dq,
-            filldq = 0,
+            input=in_img,
+            weights=in_img,
+            pixmap=pixmap,
+            dq=in_dq,
+            output=np.zeros(out_shape, dtype=np.float32),
+            counts=counts,
+            context=None,
+            outdq=out_dq,
+            filldq=0,
         )
